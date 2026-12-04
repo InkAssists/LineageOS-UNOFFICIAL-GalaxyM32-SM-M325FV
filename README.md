@@ -8,11 +8,11 @@ Unofficial LineageOS 24.0 (Android 17) for **SM-M325FV (`m32`) only**. Do not cr
 - [Installation guide](INSTALL.md) — bootloader, TWRP, and clean flash
 
 
-## Screenshots (2026-11-17)
+## Screenshots
 
-| Setup | Trust | About phone |
+| Setup | Trust | Home screen |
 |---|---|---|
-| ![Setup wizard](docs/screenshots/Screenshot-20261117-171933-Setup-Wizard.png) | ![Trust](docs/screenshots/Screenshot-20261117-172227-LineageOS-Settings.png) | ![About phone](docs/screenshots/Screenshot-20261117-172255-Settings.png) |
+| ![Setup wizard](docs/screenshots/Screenshot-20261117-171933-Setup-Wizard.png) | ![Trust](docs/screenshots/Screenshot-20261204-204150-Trust.png) | ![Home screen](docs/screenshots/Screenshot-20261204-204119-Home-Screen.png) |
 
 ## Credits
 
