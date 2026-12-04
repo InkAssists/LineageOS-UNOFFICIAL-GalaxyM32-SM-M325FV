@@ -6,6 +6,7 @@ Unofficial LineageOS 24.0 (Android 17) for **SM-M325FV (`m32`) only**. Do not cr
 
 - [Releases](../../releases) — ROM ZIPs and checksums
 - [Installation guide](INSTALL.md) — bootloader, TWRP, and clean flash
+- [Optional Google Apps](GAPPS.md) — download and installation instructions
 
 
 ## Screenshots

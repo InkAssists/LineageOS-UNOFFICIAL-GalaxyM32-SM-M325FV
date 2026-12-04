@@ -27,9 +27,8 @@ switched off or the recovery will not boot.
    (partition names are lowercase: `recovery`, `vbmeta`)
 3. Wait for the flash, the phone stays in download mode
 
-This is a one-time step. The ROM zip writes its own disabled vbmeta images
-(`vbmeta`, `vbmeta_system`, `vbmeta_vendor`) on every flash, so later updates and clean
-flashes do not need the manual step again.
+This is a first-install step. Check the release notes for the ZIP you are installing;
+the current EU release does not rewrite DTBO or vbmeta.
 
 ### 3. Boot into TWRP
 
@@ -45,24 +44,18 @@ Only needed **once**, when the phone still runs Samsung stock firmware — it re
 verity/force-encrypt flags so TWRP can format `/data` and the ROM is not blocked on boot.
 
 - TWRP → **Install** → pick `multidisabler.zip` → swipe to confirm
-- The ROM itself ships a fstab without force-encrypt, so later clean flashes and updates
-  do **not** need it again
+- Do not rerun it for routine LineageOS updates. Current ROM builds use file-based and
+  userdata metadata encryption.
 
 ### 5. Clean flash
 
 1. **Wipe → Format Data** → type `yes` (erases internal storage; required because stock
    `/data` is f2fs with metadata encryption)
-2. Copy the zip **after** the wipe:
-   ```
-   adb shell mkdir -p /data/local/tmp
-   adb push lineage-24.0-20261124-UNOFFICIAL-m32.zip /data/local/tmp/
-   adb shell md5sum /data/local/tmp/lineage-24.0-20261124-UNOFFICIAL-m32.zip
-   ```
-   Compare with `md5sum <zip>` on the PC. Pushing to `/sdcard` can silently truncate —
-   always push to `/data/local/tmp` and verify the hash.
-3. TWRP → **Install** → pick the zip in `/data/local/tmp` → swipe to confirm
-4. On `script succeeded`: delete the zip (`adb shell rm /data/local/tmp/<zip>`) and
-   **Reboot → System** (no second wipe)
+2. Use a microSD card readable in TWRP for the verified ROM ZIP. Do not stage it in
+   `/data/local/tmp` after formatting: creating that directory from recovery can prevent
+   an encrypted clean install from booting.
+3. TWRP → **Install** → **Select Storage** → select the microSD card and the ROM ZIP.
+4. If you want Google Apps, follow the [optional GApps guide](GAPPS.md) **before the first system boot**. Otherwise choose **Reboot → System** after a successful install.
 5. First boot takes ~5 minutes. adb is off again until you re-enable Developer options
    and USB debugging
 
@@ -71,4 +64,4 @@ updater.
 
 **Never relock the bootloader** (hardbrick).
 
-After boot, verify `adb shell getprop ro.build.version.incremental` returns `1795540520` for the 2026-11-24 build.
+After boot, compare `adb shell getprop ro.build.version.incremental` with the build ID in the [release notes](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325FV/releases).
