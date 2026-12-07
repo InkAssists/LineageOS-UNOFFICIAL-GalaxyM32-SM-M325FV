@@ -4,8 +4,9 @@ Unofficial LineageOS 24.0 (Android 17) for **SM-M325FV (`m32`) only**. Do not cr
 
 ## Downloads and installation
 
-- [Releases](../../releases) — ROM ZIPs and checksums
-- [Installation guide](INSTALL.md) — bootloader, TWRP, and clean flash
+- [Latest EU build](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325FV/releases/latest) — ROM ZIP and SHA-256 checksum
+- [OrangeFox Recovery](https://github.com/InkAssists/OrangeFox-GalaxyM32/releases/latest) — the recovery required by this release
+- [Installation guide](INSTALL.md) — unlock the bootloader, install OrangeFox, and sideload the EU ROM
 - [Optional Google Apps](GAPPS.md) — download and installation instructions
 
 
@@ -17,4 +18,4 @@ Unofficial LineageOS 24.0 (Android 17) for **SM-M325FV (`m32`) only**. Do not cr
 
 ## Credits
 
-Device trees: [samsung-mt6768-aosp](https://github.com/samsung-mt6768-aosp). TWRP: Mujammil.
+Device trees: [samsung-mt6768-aosp](https://github.com/samsung-mt6768-aosp). Recovery: [OrangeFox Recovery Project](https://gitlab.com/OrangeFox) and TeamWin. Thanks to Mujammil for the earlier TWRP port.

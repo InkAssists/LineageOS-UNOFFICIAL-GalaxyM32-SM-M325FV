@@ -1,67 +1,25 @@
-# Installation — Galaxy M32 4G (SM-M325FV)
+# Install LineageOS 24.0 with OrangeFox — Galaxy M32 4G (SM-M325FV)
 
-Back up your data off-device before unlocking or formatting. Verify the ROM ZIP against the SHA-256 file attached to the release.
+**EU SM-M325FV only.** Do not use the India SM-M325F ROM or recovery. Both can report `m32` in recovery. The tested Samsung firmware baseline is `M325FVXXSCDYD1`; do not downgrade to bypass bootloader rollback restrictions.
 
+## 1. Back up and unlock
 
-Use the `m32` build for SM-M325FV only — do not cross-flash with the SM-M325F build.
+Back up your data off-device. Unlocking the bootloader and formatting data erase apps and internal storage. **Never relock the bootloader while custom firmware is installed.**
 
-### 1. Unlock the bootloader
+If still locked: in Samsung Android, enable Developer options by tapping **Build number** seven times, then enable **OEM unlocking**. Power off, hold **Volume Up + Volume Down**, and connect USB to a computer. On the warning screen, hold **Volume Up** to enter the bootloader unlock screen and follow the on-device confirmation. After the reset, let Samsung Android complete its initial boot and verify that the bootloader is unlocked before flashing recovery.
 
-1. Settings → About phone → tap **Build number** seven times
-2. Developer options → enable **OEM unlocking** and **USB debugging**
-3. Power the phone **fully off**
-4. Hold **Volume Down + Volume Up** and plug in the USB cable — the unlock warning appears
-5. Confirm with **Volume Up** (this wipes the device)
-6. After boot check: `adb shell getprop ro.boot.vbmeta.device_state` → `unlocked`
+## 2. Install our OrangeFox port
 
-### 2. Flash TWRP + vbmeta disabler (download mode)
+Download [OrangeFox for SM-M325FV](https://github.com/InkAssists/OrangeFox-GalaxyM32/releases/latest), verify its SHA-256, then follow the [OrangeFox installation guide](https://github.com/InkAssists/OrangeFox-GalaxyM32/blob/main/INSTALL.md). Flash it in Samsung Download Mode and boot directly into OrangeFox. Do not use TWRP, the older community OrangeFox build, a separate vbmeta disabler, or a multidisabler for this procedure.
 
-Both go in the same step: TWRP itself is unsigned, so stock AVB verification has to be
-switched off or the recovery will not boot.
+## 3. Clean install (from stock or when the release notes require it)
 
-1. Power off, then hold **Power + Volume Down** → download mode
-2. Windows: Odin — `recovery.img.tar` **in AP**, `vbmeta.img.tar` (the vbmeta disabler)
-   **in USERDATA**, **uncheck Auto-Reboot**, start
-   Linux: `systemctl stop ModemManager`, then
-   `heimdall flash --recovery recovery.img --vbmeta vbmeta.img --no-reboot`
-   (partition names are lowercase: `recovery`, `vbmeta`)
-3. Wait for the flash, the phone stays in download mode
+1. Download the EU ROM ZIP and matching `.sha256sum` from the [latest EU release](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325FV/releases/latest). Verify the SHA-256 on your computer and install [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools).
+2. In OrangeFox, open **Wipe → Format Data** and type `yes`. A normal wipe is not the same as **Format Data**. This erases internal storage.
+3. In OrangeFox, start **ADB Sideload**. On the computer, run `adb sideload <EU-ROM-filename.zip>`, replacing the placeholder with the downloaded ZIP's filename. Keep the ZIP on the computer; do not create `/data/local/tmp` or stage files on freshly formatted internal storage. Wait for OrangeFox itself to report success. If installation fails, save the recovery log and stop; rebooting after a failed flash is not a rollback.
+4. For optional Google Apps, follow the [GApps guide](GAPPS.md) **before** booting Android. Otherwise choose **Reboot → System**.
+5. After setup, enable USB debugging if you want to verify the install. Run `adb shell getprop ro.build.version.incremental` and compare the result with the ID in the release notes.
 
-This is a first-install step. Check the release notes for the ZIP you are installing;
-the current EU release does not rewrite DTBO or vbmeta.
+## 4. Update an existing EU installation
 
-### 3. Boot into TWRP
-
-- Hold **Power + Volume Up** until the Samsung logo shows, then release
-- If it boots the system instead: hold **Volume Down + Power** until the screen goes
-  black, then immediately switch to **Volume Up + Power**
-
-TWRP 3.6.11 starts. Don't let it time out into the system.
-
-### 4. First install only: flash multidisabler
-
-Only needed **once**, when the phone still runs Samsung stock firmware — it removes Samsung's
-verity/force-encrypt flags so TWRP can format `/data` and the ROM is not blocked on boot.
-
-- TWRP → **Install** → pick `multidisabler.zip` → swipe to confirm
-- Do not rerun it for routine LineageOS updates. Current ROM builds use file-based and
-  userdata metadata encryption.
-
-### 5. Clean flash
-
-1. **Wipe → Format Data** → type `yes` (erases internal storage; required because stock
-   `/data` is f2fs with metadata encryption)
-2. Use a microSD card readable in TWRP for the verified ROM ZIP. Do not stage it in
-   `/data/local/tmp` after formatting: creating that directory from recovery can prevent
-   an encrypted clean install from booting.
-3. TWRP → **Install** → **Select Storage** → select the microSD card and the ROM ZIP.
-4. If you want Google Apps, follow the [optional GApps guide](GAPPS.md) **before the first system boot**. Otherwise choose **Reboot → System** after a successful install.
-5. First boot takes ~5 minutes. adb is off again until you re-enable Developer options
-   and USB debugging
-
-TWRP stays on the recovery partition — this build no longer ships the Lineage recovery
-updater.
-
-**Never relock the bootloader** (hardbrick).
-
-After boot, compare `adb shell getprop ro.build.version.incremental` with the build ID in the [release notes](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325FV/releases).
+Back up your data, check the target release notes, and make sure our current OrangeFox is installed. For a supported in-place update, reboot to OrangeFox and sideload the verified EU ZIP **without Format Data**. Stop if OrangeFox reports an error. The ROM ZIP does not replace your installed recovery. An in-place reinstall of the same build was checked for data retention; upgrades from every older build and GApps preservation were not individually validated.
