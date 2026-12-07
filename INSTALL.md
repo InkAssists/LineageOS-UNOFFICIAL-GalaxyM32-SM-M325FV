@@ -1,6 +1,6 @@
 # Install LineageOS 24.0 with OrangeFox — Galaxy M32 4G (SM-M325FV)
 
-**EU SM-M325FV only.** Do not use the India SM-M325F ROM or recovery. Both can report `m32` in recovery. The tested Samsung firmware baseline is `M325FVXXSCDYD1`; do not downgrade to bypass bootloader rollback restrictions.
+**This ROM ZIP is for EU SM-M325FV only.** The OrangeFox recovery is shared with SM-M325F (India), but the ROM ZIPs are not interchangeable. Both models can report `m32` in recovery. The tested Samsung firmware baseline is `M325FVXXSCDYD1`; do not downgrade to bypass bootloader rollback restrictions.
 
 ## 1. Back up and unlock
 
@@ -10,7 +10,7 @@ If still locked: in Samsung Android, enable Developer options by tapping **Build
 
 ## 2. Install our OrangeFox port
 
-Download [OrangeFox for SM-M325FV](https://github.com/InkAssists/OrangeFox-GalaxyM32/releases/latest), verify its SHA-256, then follow the [OrangeFox installation guide](https://github.com/InkAssists/OrangeFox-GalaxyM32/blob/main/INSTALL.md). Flash it in Samsung Download Mode and boot directly into OrangeFox. Do not use TWRP, the older community OrangeFox build, a separate vbmeta disabler, or a multidisabler for this procedure.
+Download [OrangeFox for Galaxy M32 4G](https://github.com/InkAssists/OrangeFox-GalaxyM32/releases/latest), verify its SHA-256, then follow the [OrangeFox installation guide](https://github.com/InkAssists/OrangeFox-GalaxyM32/blob/main/INSTALL.md). Flash it in Samsung Download Mode and boot directly into OrangeFox. Do not use TWRP, the older community OrangeFox build, a separate vbmeta disabler, or a multidisabler for this procedure.
 
 ## 3. Clean install (from stock or when the release notes require it)
 
