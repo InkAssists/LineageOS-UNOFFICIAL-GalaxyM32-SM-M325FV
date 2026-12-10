@@ -14,10 +14,11 @@ Download [OrangeFox for Galaxy M32 4G](https://github.com/InkAssists/OrangeFox-G
 
 ## 3. Flash the one-time firmware images (dtbo and vbmeta)
 
-`dtbo` and the top-level `vbmeta` sit in a 16 MiB region at 112-128 MiB that the
-bootloader write-protects permanently; it also holds `lk` and `btd`. Neither the
-recovery nor the kernel can write there, so these two images are installed
-exactly once, from Samsung Download Mode:
+`dtbo` and the top-level `vbmeta` sit in the eMMC region (WP groups 3-15,
+24-128 MiB, alongside `nvram`-`btd`) that the bootloader power-on write-protects
+(eMMC WP type 2) on every normal and recovery boot. Neither the recovery nor the
+kernel can write there, so these two images are installed exactly once from
+Samsung Download Mode (as a separate AP flash from OrangeFox):
 
 1. Download `m32-download-mode-AP.tar` and its `.sha256sum` from the EU
    release assets and verify the SHA-256 on your computer. The archive contains
